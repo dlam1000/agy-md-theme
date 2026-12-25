@@ -1,0 +1,12 @@
+{
+  "name": "agy-md-theme",
+  "displayName": "AGY MD Theme",
+  "version": "1.0.0",
+  "description": "Customizable Markdown preview themes for Antigravity side panel, with 5 built-in light/dark themes and live custom CSS theme support.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open a Markdown file in the side panel with AGY MD Theme",
+    "Switch between the built-in Markdown preview themes",
+    "Clone and customize a CSS theme for Markdown previews"
+  ]
+}

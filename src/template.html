@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="cobalt" data-color-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AGY MD Theme</title>
+    <style id="agy-base-style">/*__INLINE_CSS__*/</style>
+    <style id="agy-custom-theme-style"></style>
+  </head>
+  <body>
+    <div id="app" class="mp-root">
+      <header class="mp-toolbar">
+        <div class="mp-toolbar-left">
+          <span id="file-name" class="mp-file-name" title="Markdown">Markdown</span>
+          <span id="dirty-dot" class="mp-dirty-dot hidden" data-i18n-title="dirtyDotTitle" title="未保存的修改"></span>
+        </div>
+        <div class="mp-toolbar-right">
+          <button id="btn-toc" class="mp-btn" type="button" data-i18n="tocBtn" data-i18n-title="tocBtnTitle" title="目录大纲">目录</button>
+          <div class="mp-segmented" role="tablist" data-i18n-aria="viewModeAria" aria-label="视图模式">
+            <button id="btn-preview" class="mp-seg-btn active" type="button" role="tab" aria-selected="true" data-i18n="previewBtn">预览</button>
+            <button id="btn-raw" class="mp-seg-btn" type="button" role="tab" aria-selected="false" data-i18n="rawBtn">源码</button>
+          </div>
+          <button id="btn-save" class="mp-btn mp-btn-primary hidden" type="button" data-i18n="saveBtn" data-i18n-title="saveBtnTitle" title="保存 (Ctrl+S)">保存</button>
+          <button id="btn-clear-quotes" class="mp-btn mp-btn-sm hidden" type="button" data-i18n-title="clearQuotesTitle" title="清空已附加到对话的引用与评论">引用 0 &times;</button>
+          <button id="btn-theme" class="mp-btn mp-btn-theme" type="button" aria-expanded="false" aria-controls="theme-popover" data-i18n-title="themeBtnTitle" title="切换主题与自定义 CSS">
+            <span id="btn-theme-dot" class="mp-theme-dot" aria-hidden="true"></span>
+            <span id="btn-theme-label">Cobalt</span>
+          </button>
+          <button id="btn-refresh" class="mp-btn" type="button" data-i18n="refreshBtn" data-i18n-title="refreshBtnTitle" title="刷新文件与主题">刷新</button>
+        </div>
+      </header>
+
+      <div class="mp-body">
+        <aside id="toc-drawer" class="mp-toc hidden" data-i18n-aria="tocAria" aria-label="目录">
+          <div class="mp-toc-header" data-i18n="tocHeader">目录</div>
+          <nav id="toc-list" class="mp-toc-list"></nav>
+        </aside>
+
+        <main id="main-scroll" class="mp-main">
+          <div id="state-box" class="mp-state" data-i18n="stateConnecting">正在连接宿主…</div>
+          <div id="preview-wrap" class="mp-preview-wrap hidden">
+            <details id="frontmatter-box" class="mp-frontmatter hidden">
+              <summary class="mp-frontmatter-summary" data-i18n="frontmatterSummary">文档属性 (YAML Frontmatter)</summary>
+              <pre id="frontmatter-content" class="mp-frontmatter-content"></pre>
+            </details>
+            <article id="preview-content" class="md-article"></article>
+          </div>
+          <div id="raw-wrap" class="mp-raw-wrap hidden">
+            <pre id="raw-highlight" class="mp-raw-highlight" aria-hidden="true"></pre>
+            <textarea id="raw-editor" class="mp-editor" spellcheck="false" data-i18n-aria="rawEditorAria" aria-label="Markdown 源码"></textarea>
+          </div>
+        </main>
+      </div>
+
+      <section id="theme-popover" class="mp-popover hidden" data-i18n-aria="popoverAria" aria-label="主题设置">
+        <div class="mp-popover-header">
+          <span class="mp-popover-title" data-i18n="popoverTitle">主题与排版</span>
+          <div class="mp-popover-header-actions">
+            <button id="btn-locale" class="mp-btn mp-btn-sm" type="button" data-i18n-title="localeBtnTitle" title="界面语言：跟随系统 / 中文 / English（点击切换）">🌐 自动</button>
+            <button id="btn-color-mode" class="mp-btn mp-btn-sm" type="button" data-i18n-title="colorModeBtnTitle" title="外观模式：跟随宿主 / 浅色 / 深色（点击切换）">◐ 自动</button>
+            <button id="btn-popover-close" class="mp-popover-close" type="button" data-i18n-aria="closeAria" aria-label="关闭">&times;</button>
+          </div>
+        </div>
+
+        <div class="mp-panel-section">
+          <div class="mp-panel-label-row">
+            <span class="mp-panel-label" data-i18n="fontSizeLabel">字号</span>
+            <div class="mp-inline-control">
+              <button id="btn-font-dec" class="mp-btn mp-btn-icon mp-btn-sm" type="button" data-i18n-title="fontDecTitle" title="减小字号">A-</button>
+              <span id="font-readout" class="mp-font-readout">15px</span>
+              <button id="btn-font-inc" class="mp-btn mp-btn-icon mp-btn-sm" type="button" data-i18n-title="fontIncTitle" title="增大字号">A+</button>
+            </div>
+          </div>
+          <div class="mp-panel-label" style="margin-top:8px;" data-i18n="contentWidthLabel">正文宽度</div>
+          <div class="mp-segmented mp-segmented-full" role="group" data-i18n-aria="contentWidthLabel" aria-label="正文宽度">
+            <button class="mp-seg-btn" data-width="narrow" type="button" data-i18n="widthNarrow">紧凑</button>
+            <button class="mp-seg-btn" data-width="normal" type="button" data-i18n="widthNormal">标准</button>
+            <button class="mp-seg-btn" data-width="wide" type="button" data-i18n="widthWide">宽屏</button>
+            <button class="mp-seg-btn" data-width="full" type="button" data-i18n="widthFull">铺满</button>
+          </div>
+        </div>
+
+        <div class="mp-panel-section">
+          <div class="mp-panel-label-row">
+            <span class="mp-panel-label" data-i18n="previewThemeLabel">预览区主题</span>
+            <span id="preview-theme-hint" class="mp-panel-value">内置</span>
+          </div>
+          <div id="builtin-theme-grid" class="mp-theme-grid"></div>
+          <div class="mp-custom-select-wrap">
+            <select id="custom-theme-select" class="mp-select" data-i18n-aria="customThemeSelectAria" aria-label="自定义 CSS 主题"></select>
+          </div>
+          <div class="mp-custom-actions" style="margin-top:8px;">
+            <button id="btn-edit-custom" class="mp-btn mp-btn-sm hidden" type="button" data-i18n="editBtn">编辑</button>
+            <button id="btn-delete-custom" class="mp-btn mp-btn-sm mp-btn-danger hidden" type="button" data-i18n="deleteBtn">删除</button>
+            <button id="btn-clone-theme" class="mp-btn mp-btn-sm" type="button" data-i18n="cloneBtn">+ 克隆</button>
+            <button id="btn-new-theme" class="mp-btn mp-btn-sm" type="button" data-i18n="newBtn">+ 新建</button>
+            <button id="btn-import-toggle" class="mp-btn mp-btn-sm" type="button" data-i18n="importBtn">导入</button>
+          </div>
+          <div id="import-box" class="mp-import-box hidden">
+            <input id="import-file-input" type="file" accept=".css" multiple class="hidden" />
+            <button id="btn-import-files" class="mp-btn mp-btn-sm" type="button" data-i18n="importFilesBtn">选择 .css 文件（支持多选）</button>
+            <div class="mp-import-path-row">
+              <input id="import-path-input" class="mp-path-input" type="text" data-i18n-placeholder="importPathPlaceholder" placeholder="粘贴 .css 文件或主题文件夹路径" spellcheck="false" data-i18n-aria="importPathAria" aria-label="外部主题路径" />
+              <button id="btn-import-path" class="mp-btn mp-btn-primary mp-btn-sm" type="button" data-i18n="importPathBtn">导入路径</button>
+            </div>
+            <div class="mp-import-hint" data-i18n="importHint">自动兼容 Typora 主题（含本地 @import 内联与作用域隔离）</div>
+          </div>
+        </div>
+
+        <div class="mp-panel-section">
+          <div class="mp-panel-label-row">
+            <span class="mp-panel-label" data-i18n="rawThemeLabel">源码区配色</span>
+            <span class="mp-panel-value" data-i18n="rawThemeHint">仅作用于源码模式</span>
+          </div>
+          <select id="raw-theme-select" class="mp-select" data-i18n-aria="rawThemeSelectAria" aria-label="源码区配色"></select>
+        </div>
+
+        <div class="mp-panel-footer">
+          <div class="mp-footer-actions">
+            <button id="btn-copy-dir" class="mp-btn mp-btn-sm" type="button" data-i18n="copyDirBtn" data-i18n-title="copyDirBtnTitle" title="复制自定义主题目录路径">复制路径</button>
+            <button id="btn-pause-toggle" class="mp-btn mp-btn-sm" type="button" data-i18n="pauseBtn" data-i18n-title="pauseBtnTitle" title="暂停使用并切回 Antigravity 原版 Markdown 阅读器">暂停使用</button>
+            <button id="btn-check-update" class="mp-btn mp-btn-sm" type="button" data-i18n="checkUpdateBtn" data-i18n-title="checkUpdateTitle" title="检查 GitHub 是否有新版本">检查更新</button>
+          </div>
+          <div id="pause-box" class="mp-pause-box hidden">
+            <div id="pause-text" class="mp-pause-text">在左侧栏 <strong>Customizations → Plugins → AGY MD Theme</strong> 关闭开关，即可实时切回原版阅读器（保留全部设置与自定义主题）。</div>
+            <button id="btn-pause-send" class="mp-btn mp-btn-sm mp-btn-primary hidden" type="button" data-i18n="pauseSendBtn">在对话中弹出插件页链接</button>
+          </div>
+          <div class="mp-footer-meta-row">
+            <a id="link-github" class="mp-github-link" href="https://github.com/dlam1000/agy-md-theme" target="_blank" rel="noopener noreferrer" data-i18n-title="githubLinkTitle" data-i18n-aria="githubLinkAria" title="打开 GitHub 仓库" aria-label="GitHub 仓库">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span>GitHub</span>
+            </a>
+            <div id="version-readout" class="mp-version-row">v1.0.0</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="css-drawer" class="mp-css-drawer hidden" data-i18n-aria="cssDrawerAria" aria-label="自定义 CSS 编辑器">
+        <div class="mp-css-drawer-header">
+          <div class="mp-css-drawer-left">
+            <span id="css-drawer-title" class="mp-css-drawer-title">编辑自定义 CSS</span>
+            <input id="css-slug-input" class="mp-slug-input" type="text" placeholder="my-theme" spellcheck="false" data-i18n-aria="cssSlugAria" aria-label="主题文件名标识" />
+            <span class="mp-css-hint" data-i18n="cssHint">实时预览 · 支持 /* @name: 名称 */</span>
+          </div>
+          <div class="mp-css-drawer-actions">
+            <button id="btn-css-cancel" class="mp-btn mp-btn-sm" type="button" data-i18n="cancelBtn">取消</button>
+            <button id="btn-css-save" class="mp-btn mp-btn-primary mp-btn-sm" type="button" data-i18n="cssSaveBtn">保存并应用</button>
+          </div>
+        </div>
+        <textarea id="css-editor" class="mp-css-textarea" spellcheck="false" data-i18n-aria="cssEditorAria" aria-label="自定义 CSS 代码"></textarea>
+      </section>
+
+      <div id="selection-bar" class="mp-sel-bar hidden" role="toolbar" data-i18n-aria="selectionBarAria" aria-label="划词操作">
+        <button id="btn-sel-comment" class="mp-sel-btn" type="button"><span data-i18n="selCommentBtn">评论</span> <kbd>C</kbd></button>
+        <span id="sel-bar-sep" class="mp-sel-sep" aria-hidden="true"></span>
+        <button id="btn-sel-quote" class="mp-sel-btn" type="button"><span data-i18n="selQuoteBtn">引用</span> <kbd>Ctrl+L</kbd></button>
+      </div>
+
+      <section id="comment-popover" class="mp-comment-popover hidden" data-i18n-aria="commentPopoverAria" aria-label="添加评论">
+        <div id="comment-quote-preview" class="mp-comment-quote"></div>
+        <textarea id="comment-input" class="mp-comment-input" rows="3" data-i18n-placeholder="commentPlaceholder" placeholder="输入评论或修改意见… (Ctrl+Enter 添加到引用)"></textarea>
+        <div class="mp-comment-actions">
+          <button id="btn-comment-cancel" class="mp-btn mp-btn-sm" type="button" data-i18n="cancelBtn">取消</button>
+          <div class="mp-comment-actions-right">
+            <button id="btn-comment-attach" class="mp-btn mp-btn-sm" type="button" data-i18n="commentAttachBtn">添加到引用</button>
+            <button id="btn-comment-send" class="mp-btn mp-btn-primary mp-btn-sm" type="button" data-i18n="commentSendBtn">直接发送</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="context-menu" class="mp-context-menu hidden" role="menu" data-i18n-aria="contextMenuAria" aria-label="右键菜单">
+        <button id="ctx-copy" class="mp-context-item" type="button" role="menuitem" data-i18n="ctxCopy">复制</button>
+        <button id="ctx-copy-path" class="mp-context-item" type="button" role="menuitem" data-i18n="ctxCopyPath">复制文件路径</button>
+        <button id="ctx-copy-name" class="mp-context-item" type="button" role="menuitem" data-i18n="ctxCopyName">复制文件名</button>
+      </div>
+
+      <div id="toast" class="mp-toast hidden" role="status" aria-live="polite"></div>
+    </div>
+    <script>/*__INLINE_JS__*/</script>
+  </body>
+</html>

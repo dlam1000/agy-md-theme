@@ -1,0 +1,18 @@
+{
+  "agy-md-theme-workspace": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node dist/workspace-hook.mjs",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node dist/workspace-hook.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}
